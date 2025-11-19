@@ -1,0 +1,29 @@
+﻿<Window x:Class="ThreadPriorityDemo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Управление потоками и приоритетами" Height="500" Width="700">
+    <StackPanel Margin="20">
+        <GroupBox Header="Демонстрация работы с потоками" Margin="0,10">
+            <StackPanel Margin="10">
+                <Button x:Name="btnProgress" Content="Запустить поток с прогресс-баром" 
+                        Click="btnProgress_Click" Height="30" Margin="0,5"/>
+                <ProgressBar x:Name="progressBar" Height="20" Margin="0,5" Minimum="0" Maximum="100"/>
+                <TextBlock x:Name="txtProgress" Margin="0,5"/>
+
+                <Button x:Name="btnHighPriority" Content="Запустить поток с высоким приоритетом" 
+                        Click="btnHighPriority_Click" Height="30" Margin="0,10,0,5"/>
+                <TextBlock x:Name="txtPriority" Margin="0,5"/>
+
+                <Button x:Name="btnNoDispatcher" Content="Попробовать обновить UI без Dispatcher" 
+                        Click="btnNoDispatcher_Click" Height="30" Margin="0,10,0,5"/>
+                <TextBlock x:Name="txtNoDispatcher" Margin="0,5" Foreground="Red"/>
+            </StackPanel>
+        </GroupBox>
+
+        <GroupBox Header="Лог выполнения" Margin="0,10">
+            <ScrollViewer Height="150">
+                <TextBlock x:Name="txtLog" TextWrapping="Wrap" FontFamily="Consolas"/>
+            </ScrollViewer>
+        </GroupBox>
+    </StackPanel>
+</Window>
